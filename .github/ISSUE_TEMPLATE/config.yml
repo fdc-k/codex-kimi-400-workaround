@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or Discussion
+    url: https://github.com/fdc-k/codex-kimi-400-workaround/discussions
+    about: Please ask general questions here instead of opening an issue.
+  - name: Security Report
+    url: https://github.com/fdc-k/codex-kimi-400-workaround/security/advisories/new
+    about: Report a security vulnerability privately.

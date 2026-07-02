@@ -1,0 +1,49 @@
+name: Bug Report
+description: Report a problem with the proxy.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report an issue. Please fill out the sections below.
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what the bug is.
+      placeholder: The proxy fails to inject type:object when ...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Provide a minimal request/response body or a code snippet that triggers the issue.
+      placeholder: |
+        1. Start the proxy with `make run`.
+        2. Send a POST to `/v1/responses` with body:
+           ```json
+           {"tools": [{"type": "function", "function": {"name": "foo", "parameters": {}}}]}
+           ```
+        3. Observe that ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+      placeholder: The parameters should be mutated to `{"type": "object"}`.
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened? Include logs if possible.
+      placeholder: The parameters remained `{}` and Kimi returned a schema error.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Python version, OS, and proxy version/commit.
+      placeholder: Python 3.12, macOS 14, commit abc1234

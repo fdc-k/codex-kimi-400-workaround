@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codex-kimi-400-workaround"
+version = "0.1.0"
+description = "A tiny HTTP proxy that fixes missing type:object in OpenAI tool parameters for Kimi/Moonshot."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "codex-kimi-400-workaround contributors" },
+]
+keywords = [
+    "openai",
+    "codex",
+    "proxy",
+    "kimi",
+    "moonshot",
+    "json-schema",
+    "tool-parameters",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
+    "Topic :: Software Development :: Debuggers",
+]
+
+dependencies = [
+    "flask>=2.0",
+    "requests>=2.25",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.4.0",
+    "mypy>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/fdc-k/codex-kimi-400-workaround"
+Repository = "https://github.com/fdc-k/codex-kimi-400-workaround"
+Issues = "https://github.com/fdc-k/codex-kimi-400-workaround/issues"
+Changelog = "https://github.com/fdc-k/codex-kimi-400-workaround/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+py-modules = ["proxy"]
+
+[tool.setuptools.package-data]
+"*" = ["requirements.txt", "Makefile"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"test_proxy.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
